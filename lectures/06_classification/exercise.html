@@ -4610,7 +4610,7 @@ z_i = b_0 + b_1 x_{i1} + \cdots + b_{16} x_{i,16}, \qquad
 </section>
 <section id="交差検証で確率を出す" class="level3">
 <h3 class="anchored" data-anchor-id="交差検証で確率を出す">交差検証で確率を出す</h3>
-<p>式を作った通で確率を出すと、甘くなります（第2回の過学習）。そこで、第4回と同じように5つの組に分け、1つの組を残して式を作り、残した組の通の確率を出します。5回くり返すと、どの通も、自分を見ていない式から確率をもらいます。この手順を、道具<code>cross_val_predict</code>で行います。</p>
+<p>式を作った通で確率を出すと、甘くなります（第2回）。そこで、第4回と同じように5つの組に分け、1つの組を残して式を作り、残した組の通の確率を出します。5回くり返すと、どの通も、自分を見ていない式から確率をもらいます。この手順を、道具<code>cross_val_predict</code>で行います。</p>
 </section>
 <section id="お手本ロジスティック回帰の確率" class="level3">
 <h3 class="anchored" data-anchor-id="お手本ロジスティック回帰の確率">お手本：ロジスティック回帰の確率</h3>
@@ -4635,7 +4635,7 @@ z_i = b_0 + b_1 x_{i1} + \cdots + b_{16} x_{i,16}, \qquad
 <h4 class="anchored" data-anchor-id="行ずつ読む-18">1行ずつ読む</h4>
 <ul>
 <li>1・2行目：ロジスティック回帰の道具と、組に分ける道具<code>KFold</code>、交差検証で予測を出す道具<code>cross_val_predict</code>を呼び出す</li>
-<li>3行目：くじで並べ替えてから、5つの組に分ける決め方を作る（第4回と同じ）</li>
+<li>3行目：無作為に並べ替えてから、5つの組に分ける決め方を作る（第4回と同じ）</li>
 <li>4・5行目：式の作り方、16本の手がかり、答えを渡す。<code>method=&#39;predict_proba&#39;</code>で、判定（0か1）ではなく確率が<code>p</code>に返る</li>
 <li>6行目：<code>p</code>の右の列（迷惑である確率）を取り出し、列「確率」にしまう</li>
 <li>7行目：確率のいちばん小さい値と、いちばん大きい値。0.003と1.0</li>
@@ -5226,7 +5226,7 @@ Name: 本文, dtype: object</code></pre>
 </section>
 <section id="次回へ" class="level2">
 <h2 class="anchored" data-anchor-id="次回へ">次回へ</h2>
-<p>第2回の決定木（decision tree）は、深くすると、訓練のデータを覚えすぎました。では、木を1本ではなく、たくさん作って束ねると、どうなるでしょうか。</p>
+<p>第2回の決定木（decision tree）は、深くすると、訓練のデータに過学習（overfitting）しました。では、木を1本ではなく、たくさん作って束ねると、どうなるでしょうか。</p>
 </section>
 
 </main>

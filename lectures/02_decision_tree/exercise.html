@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>第2回 決定木と汎化：深い木は覚えすぎる</title>
+<title>第2回 決定木と汎化：深い木は過学習する</title>
 <style>
 code{white-space: pre-wrap;}
 span.smallcaps{font-variant: small-caps;}
@@ -3228,7 +3228,7 @@ window.Quarto = {
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
-<h1 class="title">第2回 決定木と汎化：深い木は覚えすぎる</h1>
+<h1 class="title">第2回 決定木と汎化：深い木は過学習する</h1>
 </div>
 
 
@@ -3343,7 +3343,7 @@ window.Quarto = {
 <ul>
 <li>決定木が、体重の問いを重ねて分け、分けた先の平均で答えることを説明できる</li>
 <li>データを訓練とテストに分け、まだ見ていないデータで外れを測れる</li>
-<li>訓練では当たるのにテストで外れる「覚えすぎ」（過学習）を、木の深さで見つけられる</li>
+<li>訓練では当たるのにテストで外れる過学習（overfitting）を、木の深さで見つけられる</li>
 <li><code>for</code>で、値を1つずつ替えて同じ処理をくり返せる</li>
 </ul>
 <hr>
@@ -4000,7 +4000,7 @@ Name: count, dtype: int64</code></pre>
 </section>
 <section id="fitがしていること境目を選ぶ" class="level3">
 <h3 class="anchored" data-anchor-id="fitがしていること境目を選ぶ">fitがしていること：境目を選ぶ</h3>
-<p>境目の369.75gは、<code>fit</code>が選びました。境目を少しずつ動かし、左右それぞれの平均で答えたときの、残差の二乗和を計算します。二乗和がいちばん小さくなる境目を選びます。第1回の最小二乗法と、同じ物差しです。</p>
+<p>境目の369.75gは、<code>fit</code>が選びました。境目を少しずつ動かし、左右それぞれの平均で答えたときの、残差の二乗和を計算します。二乗和がいちばん小さくなる境目を選びます。第1回の最小二乗法と、同じ評価指標です。</p>
 <div id="0ae3f438" class="cell" data-cellview="form" data-jupyter="{&quot;source_hidden&quot;:true}" data-tags="[&quot;remove-input&quot;]" data-execution_count="18">
 <div class="cell-output cell-output-display">
 <div>
@@ -4403,7 +4403,7 @@ k = 3 葉の数 = 8</code></pre>
 <pre><code>テストのMAEがいちばん小さい深さ： 4 8.87</code></pre>
 </div>
 </div>
-<p>深い木は、訓練の種を覚えて当てます。けれど、覚えた細かい区切りは、まだ見ていない種には当てはまりません。これを過学習（overfitting）と呼びます。まだ見ていないデータでも当たる力を、汎化（generalization）と呼びます。</p>
+<p>深い木は、訓練の種を覚えて当てます。けれど、覚えた細かい区切りは、まだ見ていない種には当てはまりません。これを過学習と呼びます。まだ見ていないデータでも当たる力を、汎化（generalization）と呼びます。</p>
 <blockquote class="blockquote">
 <p>今日の重要概念（統計）：汎化（過学習）</p>
 <p>作るのに使ったデータ（訓練）で当たっても、まだ見ていないデータ（テスト）で当たるとは限らない。手法の良し悪しは、分けておいたテストデータの外れで測る。</p>

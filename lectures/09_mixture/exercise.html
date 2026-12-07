@@ -3255,7 +3255,7 @@ window.Quarto = {
 <section id="今日の分析目標" class="level2">
 <h2 class="anchored" data-anchor-id="今日の分析目標">今日の分析目標</h2>
 <p>ペンギンの体の測り方だけで、答えの列（種）を使わずに、種は分かれるか。分かれるなら、何種類とみなせるかに答える。</p>
-<p>まず、k-meansで3つの群に分け、種と食い違う羽を数えます。食い違う理由を、群の形から読みます。次に、群ごとに楕円を許す混合正規分布（Gaussian mixture）で分け直します。最後に、BICという物差しで、群の数をデータに選ばせます。</p>
+<p>まず、k-meansで3つの群に分け、種と食い違う羽を数えます。食い違う理由を、群の形から読みます。次に、群ごとに楕円を許す混合正規分布（Gaussian mixture）で分け直します。最後に、BICという基準で、群の数をデータに選ばせます。</p>
 <p>もう1つのねらいは、<code>while</code>で、止まる条件を書いて「下がるあいだは続ける」くり返しを読めるようになることです。お手本ごとに、コードを1行ずつ読みます。</p>
 <section id="公開データの世界" class="level3">
 <h3 class="anchored" data-anchor-id="公開データの世界">公開データの世界</h3>
@@ -3873,7 +3873,7 @@ DATA_DIR <span class="op">=</span> (<span class="st">&#39;https://raw.githubuser
 <li>1行目：k-meansの道具を呼び出す</li>
 <li>2行目：群の数3で準備する。出発点を10通り試し（<code>n_init</code>）、乱数（random number）のシードを0にする</li>
 <li>3行目：<code>X2</code>に当てはめる。答えの列は渡さない</li>
-<li>4行目：先頭10羽の群の番号。0・1・2の番号は、ただの名札</li>
+<li>4行目：先頭10羽の群の番号。0・1・2の番号は、ただのラベル（大小に意味は無い）</li>
 </ul>
 </section>
 <section id="kmeansがしていること" class="level4">

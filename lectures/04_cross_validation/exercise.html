@@ -3270,7 +3270,7 @@ window.Quarto = {
 </section>
 <section id="手元のデータ" class="level3">
 <h3 class="anchored" data-anchor-id="手元のデータ">手元のデータ</h3>
-<p>SDSSのデータリリース18の、空の一角（赤経150〜170度、赤緯0〜10度）の銀河、14983個です。1行が1個の銀河です。分光できたのは1000個だけ、という場面にして、くじで1000個を抜き出します。</p>
+<p>SDSSのデータリリース18の、空の一角（赤経150〜170度、赤緯0〜10度）の銀河、14983個です。1行が1個の銀河です。分光できたのは1000個だけ、という場面にして、無作為に1000個を抜き出します。</p>
 <p>列は、5色の明るさ（u・g・r・i・z。等級という単位で、数が大きいほど暗い）と、分光で測った赤方偏移です。z帯の明るさ<code>z</code>と取り違えないように、答えの列は「赤方偏移」と日本語にします。</p>
 </section>
 <section id="最後に出す答え" class="level3">
@@ -3547,7 +3547,7 @@ DATA_DIR <span class="op">=</span> (<span class="st">&#39;https://raw.githubuser
 <ul>
 <li>1・2行目：データの置き場所を<code>DATA_DIR</code>にしまい、表を読み込んで<code>raw</code>にしまう</li>
 <li>3・4行目：分光の番号、位置（赤経・赤緯）、赤方偏移の列名を、日本語に替える</li>
-<li>5行目：くじで1000個を選び（<code>sample</code>）、0から番号を振り直して（<code>reset_index</code>）、<code>df</code>にしまう。<code>random_state=0</code>で、何度実行しても同じ1000個になる</li>
+<li>5行目：無作為に1000個を選び（<code>sample</code>）、0から番号を振り直して（<code>reset_index</code>）、<code>df</code>にしまう。<code>random_state=0</code>で、何度実行しても同じ1000個になる</li>
 <li>6行目：5色の列名を、<code>cols</code>にしまう</li>
 <li>7行目：元の表と、抜き出した表の行の数。14983個から1000個を抜き出した</li>
 <li>8行目：先頭3行を見る</li>
@@ -4301,7 +4301,7 @@ DATA_DIR <span class="op">=</span> (<span class="st">&#39;https://raw.githubuser
 <h4 class="anchored" data-anchor-id="行ずつ読む-13">1行ずつ読む</h4>
 <ul>
 <li>1行目：組に分ける道具<code>KFold</code>と、交差検証の道具<code>cross_val_score</code>を呼び出す</li>
-<li>2行目：5つの組に分ける決め方を作る。<code>shuffle=True</code>で、くじで並べ替えてから分ける</li>
+<li>2行目：5つの組に分ける決め方を作る。<code>shuffle=True</code>で、無作為に並べ替えてから分ける</li>
 <li>3行目：近い10個で答えるk近傍法の道具を作る</li>
 <li>4・5行目：5つの組で、テストの組を替えながら当てはめて測り、5つの外れを<code>scores</code>にしまう。<code>neg_mean_absolute_error</code>は、MAEにマイナスを付けて返すので、前に<code>-</code>を付けて戻す</li>
 <li>6行目：5つの組のMAE</li>
