@@ -3248,7 +3248,7 @@ window.Quarto = {
 <hr>
 <section id="前回からの接続" class="level2">
 <h2 class="anchored" data-anchor-id="前回からの接続">前回からの接続</h2>
-<p>前回は、似た部屋の料金を借りるk近傍法で、東京の民泊の1泊の料金を当てました。目盛りをそろえ（標準化）、欠けた値をほかの列から補うと（回帰補完）、外れが縮みました。</p>
+<p>前回は、似た部屋の料金を借りるk近傍法で、東京の民泊の1泊の料金を当てました。スケールをそろえ（標準化）、欠けた値をほかの列から補うと（回帰補完）、外れが縮みました。</p>
 <p>ここまでで、線形回帰（linear regression）・決定木（decision tree）・k近傍法の3つの手法を使いました。前回の最後の問いは、同じデータで、どの手法がいちばん合うかを、テストのデータに頼らずに比べるには、どうすればよいか、でした。今日は、その比べ方、交差検証を使います。</p>
 <hr>
 </section>
@@ -3672,7 +3672,7 @@ DATA_DIR <span class="op">=</span> (<span class="st">&#39;https://raw.githubuser
 <h4 class="anchored" data-anchor-id="読み方">読み方</h4>
 <ul>
 <li><code>count</code>：どの列も1000。欠測（missing data）はない</li>
-<li>5色：平均は、uが19.429でいちばん暗く、zが16.267でいちばん明るい。どの列も、標準偏差（standard deviation）は1前後で、目盛りの大きさはそろっている</li>
+<li>5色：平均は、uが19.429でいちばん暗く、zが16.267でいちばん明るい。どの列も、標準偏差（standard deviation）は1前後で、スケールはそろっている</li>
 <li>赤方偏移：0.004から0.343まで。中央値（<code>50%</code>）は0.099、およそ14億光年先</li>
 </ul>
 </section>
@@ -3918,7 +3918,7 @@ DATA_DIR <span class="op">=</span> (<span class="st">&#39;https://raw.githubuser
 </section>
 <section id="お手本決定木とk近傍法で当てる" class="level3">
 <h3 class="anchored" data-anchor-id="お手本決定木とk近傍法で当てる">お手本：決定木とk近傍法で当てる</h3>
-<p>同じ手順で、道具だけを替えます。決定木は深さ5、k近傍法は近い10個で答えます。5色はどれも目盛りの大きさがそろっているので、標準化（standardization）はしません。</p>
+<p>同じ手順で、道具だけを替えます。決定木は深さ5、k近傍法は近い10個で答えます。5色はどれもスケールがそろっているので、標準化（standardization）はしません。</p>
 <div id="b14f287d" class="cell" data-execution_count="12">
 <div class="sourceCode cell-code" id="cb20"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> sklearn.tree <span class="im">import</span> DecisionTreeRegressor</span>
 <span id="cb20-2"><a href="#cb20-2" aria-hidden="true" tabindex="-1"></a>tree <span class="op">=</span> DecisionTreeRegressor(max_depth<span class="op">=</span><span class="dv">5</span>, random_state<span class="op">=</span><span class="dv">0</span>)</span>
