@@ -1,0 +1,17 @@
+Amniote life-history database：鳥・哺乳類・爬虫類の体重と最大寿命
+出典: Myhrvold, N. P., Baldridge, E., Chan, B., Sivam, D., Freeman, D. L. and Ernest, S. K. M. (2015).
+  An amniote life-history database to perform comparative analyses with birds, mammals, and reptiles.
+  Ecology 96:3109. https://doi.org/10.1890/15-0846.1
+URL: https://esapubs.org/archive/ecol/E096/269/（Amniote_Database_Aug_2015.csv）
+利用: メタデータに "Copyright restrictions: None." "Proprietary restrictions: Please cite this data paper
+  when the data are used in publications." とある。著作権の制限なし。使うときは上の論文を引用する。
+
+内容:
+- 1行が1種。鳥（Aves）・哺乳類（Mammalia）・爬虫類（Reptilia）の、文献から集めた生活史の値。
+- adult_body_mass_g：成体の体重（g）。maximum_longevity_y：記録された最大寿命（年）。
+
+加工内容（tools/make_data/amniote.py で再現できる）:
+- 欠測の印 -999 を欠測にし、体重と最大寿命の両方がある5,122種だけを残した。
+- 綱・体重・最大寿命がまったく同じ行は最初の1行だけ残した（1,026行を外し、4,096種）。
+  同じ属の種に属の値が写してある行が多いため。
+- 列: class, order, family, genus, species, common_name, adult_body_mass_g, maximum_longevity_y

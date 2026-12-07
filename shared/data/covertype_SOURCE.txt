@@ -1,0 +1,23 @@
+Covertype：米国コロラド州ルーズベルト国有林の区画の、地図から求めた地形の数と森の種類
+出典: Blackard, J. (1998). Covertype [Dataset]. UCI Machine Learning Repository.
+  https://doi.org/10.24432/C50K5N
+  Blackard, J. A. and Dean, D. J. (1999). Comparative accuracies of artificial neural networks and
+  discriminant analysis in predicting forest cover types from cartographic variables.
+  Computers and Electronics in Agriculture 24(3):131-151.
+URL: https://archive.ics.uci.edu/dataset/31/covertype（covertype.zip の covtype.data.gz）
+利用: UCI のページで CC BY 4.0。使うときは上のデータを引用する。
+
+内容:
+- 1行が30m×30mの区画1つ。森の種類（Cover_Type）は米国森林局の区域の記録から、ほかの列は
+  米国地質調査所と森林局の地図から求めた。
+- Elevation：標高（m）。Aspect：斜面の向き（方位、度）。Slope：傾斜（度）。
+- Horizontal/Vertical_Distance_To_Hydrology：いちばん近い水辺までの水平距離・高さの差（m）。
+- Horizontal_Distance_To_Roadways・Horizontal_Distance_To_Fire_Points：道路・山火事の跡までの水平距離（m）。
+- Hillshade_9am・Noon・3pm：夏至の9時・正午・15時の日当たり（0〜255）。
+- Wilderness_Area：原野の区域（1〜4）。Soil_Type：土壌の種類（1〜40）。
+- Cover_Type：1 トウヒ・モミ、2 ロッジポールマツ、3 ポンデローサマツ、4 ハコヤナギ・ヤナギ、
+  5 アスペン、6 ダグラスファー、7 クルムホルツ（森林限界の低い木）。
+
+加工内容（tools/make_data/covertype.py で再現できる）:
+- 区域（4列の0/1）と土壌（40列の0/1）を、それぞれ1列の番号にまとめた。
+- 581,012区画から、くじ（random_state=0）で20,000区画を抜き出した。
