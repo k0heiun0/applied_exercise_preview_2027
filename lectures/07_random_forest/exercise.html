@@ -4125,7 +4125,7 @@ DATA_DIR <span class="op">=</span> (<span class="st">&#39;https://raw.githubuser
 </tr>
 </tbody>
 </table>
-<p>2つ目の区画は、5本のうち4本がトウヒ・モミと言い、外れました。1つ目と3つ目は、外した木もあるのに、多数決では当たりました。</p>
+<p>2つ目の区画は、5本のうち4本がトウヒ・モミと言い、誤分類しました。1つ目と3つ目は、誤分類した木もあるのに、多数決では当たりました。</p>
 <div id="7378f1ea" class="cell" data-execution_count="20">
 <div class="sourceCode cell-code" id="cb35"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb35-1"><a href="#cb35-1" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(votes[<span class="dv">0</span>] <span class="op">/</span> <span class="dv">5</span>, votes[<span class="dv">1</span>] <span class="op">/</span> <span class="dv">5</span>, votes[<span class="dv">2</span>] <span class="op">/</span> <span class="dv">5</span>)</span>
 <span id="cb35-2"><a href="#cb35-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(test[<span class="st">&#39;マツ&#39;</span>].head(<span class="dv">3</span>).tolist())</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
@@ -4176,10 +4176,10 @@ DATA_DIR <span class="op">=</span> (<span class="st">&#39;https://raw.githubuser
 <section id="バギング" class="level3">
 <h3 class="anchored" data-anchor-id="バギング">バギング</h3>
 <p>訓練の行を取り直して（ブートストラップ）木を何本も作り、多数決でまとめることを、バギング（bagging）と呼びます。英語のbootstrap aggregating（取り直して、集める）を縮めた名前です。</p>
-<p>1本ずつの木は、取り直した区画の細かい違いを覚え、それぞれ違うところで外します。外すところが木ごとに違えば、多数決では、外した木より当てた木のほうが多くなりやすいのです。</p>
+<p>1本ずつの木は、取り直した区画の細かい違いを覚え、それぞれ違うところで誤分類します。誤分類するところが木ごとに違えば、多数決では、誤分類した木より当てた木のほうが多くなりやすいのです。</p>
 <blockquote class="blockquote">
 <p>今日の重要概念（統計）：バギング</p>
-<p>訓練の行を取り直して木を何本も作り、多数決でまとめる。1本ずつの外れが打ち消し合い、1本の木よりよく当たる。</p>
+<p>訓練の行を取り直して木を何本も作り、多数決でまとめる。1本ずつの誤りが打ち消し合い、1本の木よりよく当たる。</p>
 </blockquote>
 </section>
 <section id="todo③本数を1つ足す予想-実行-比べる" class="level3">
@@ -4331,7 +4331,7 @@ DATA_DIR <span class="op">=</span> (<span class="st">&#39;https://raw.githubuser
 </tr>
 </tbody>
 </table>
-<p>訓練では1.0のままです。1本ずつの木は訓練を覚えているので、森も訓練をよく覚えています。それでも、テストは0.829で、1本の木の0.773より上がります。過学習を消すのではなく、木ごとの過学習の外れを、多数決で打ち消しているのです。</p>
+<p>訓練では1.0のままです。1本ずつの木は訓練を覚えているので、森も訓練をよく覚えています。それでも、テストは0.829で、1本の木の0.773より上がります。過学習を消すのではなく、木ごとの過学習による誤りを、多数決で打ち消しているのです。</p>
 <p>このデータでは、列の無作為選択を足しても、3節の手作りの多数決（100本で0.839）と同じくらいです。道具は、速く、1行で書けます。</p>
 <blockquote class="blockquote">
 <p>重要：ランダムフォレストは、取り直しに加えて、分かれ目ごとに使う列も無作為に選ぶ。木どうしが違うほど、多数決が効く。</p>
@@ -4514,11 +4514,11 @@ Name: 標高, dtype: float64</code></pre>
 <section id="意外な点1本ずつは標高だけと同じくらい" class="level3">
 <h3 class="anchored" data-anchor-id="意外な点1本ずつは標高だけと同じくらい">意外な点：1本ずつは、標高だけと同じくらい</h3>
 <p>取り直した1本ずつの木は、0.74〜0.76でした。10の列を全部使っているのに、標高だけの浅い木（0.748）と同じくらいしか当たりません。深い木は、ほかの列の細かい違いで、訓練の区画に過学習しているからです。</p>
-<p>それを100本集めて多数決をとると、0.839になります。1本ずつでは過学習の外れに埋もれていた、ほかの列の手がかりが、多数決で生きてきたのです。</p>
+<p>それを100本集めて多数決をとると、0.839になります。1本ずつでは過学習による誤りに埋もれていた、ほかの列の手がかりが、多数決で生きてきたのです。</p>
 </section>
 <section id="もう1つのアンサンブル勾配ブースティング" class="level3">
 <h3 class="anchored" data-anchor-id="もう1つのアンサンブル勾配ブースティング">もう1つのアンサンブル：勾配ブースティング</h3>
-<p>いくつものモデルの予測を1つにまとめることを、アンサンブル（ensemble）と呼びます。アンサンブルは、バギングだけではありません。勾配（gradient）ブースティング（gradient boosting）は、浅い木を1本ずつ順に足していきます。前の木までで外した分を、次の木が直すように作ります。道具は<code>GradientBoostingClassifier</code>です。</p>
+<p>いくつものモデルの予測を1つにまとめることを、アンサンブル（ensemble）と呼びます。アンサンブルは、バギングだけではありません。勾配（gradient）ブースティング（gradient boosting）は、浅い木を1本ずつ順に足していきます。前の木までの誤差（残差）を、次の木が直すように作ります。道具は<code>GradientBoostingClassifier</code>です。</p>
 </section>
 <section id="お手本勾配ブースティング" class="level3">
 <h3 class="anchored" data-anchor-id="お手本勾配ブースティング">お手本：勾配ブースティング</h3>
@@ -4622,7 +4622,7 @@ Name: 標高, dtype: float64</code></pre>
 <section id="答え地図の数から8割強多数決でまとめ過学習を抑える" class="level3">
 <h3 class="anchored" data-anchor-id="答え地図の数から8割強多数決でまとめ過学習を抑える">答え：地図の数から8割強。多数決でまとめ、過学習を抑える</h3>
 <p>地図の10の数から、森がトウヒ・モミかロッジポールマツかを、テストの区画で0.83ほどの正解率で当てられます（ランダムフォレスト0.829、手作りの多数決0.839）。いちばん効いているのは標高です。</p>
-<p>1本の深い木は、訓練に過学習して0.773でした。訓練の行を取り直して木を何本も作り、多数決でまとめると（バギング）、1本ずつの外れが打ち消し合い、よく当たるようになります。</p>
+<p>1本の深い木は、訓練に過学習して0.773でした。訓練の行を取り直して木を何本も作り、多数決でまとめると（バギング）、1本ずつの誤りが打ち消し合い、よく当たるようになります。</p>
 </section>
 <section id="まだ言えないこと" class="level3">
 <h3 class="anchored" data-anchor-id="まだ言えないこと">まだ言えないこと</h3>
@@ -4648,7 +4648,7 @@ Name: 標高, dtype: float64</code></pre>
 <section id="今日の要点" class="level2">
 <h2 class="anchored" data-anchor-id="今日の要点">今日の要点</h2>
 <ul>
-<li>今日、持ち帰る1文：1本の深い木は訓練に過学習し、テストで外れる。訓練の行を取り直して木を何本も作り、多数決でまとめる（バギング）と、1本ずつの外れが打ち消し合い、よく当たる。多数決でまとめた森でも、どの列が効いたかは重要度で読める</li>
+<li>今日、持ち帰る1文：1本の深い木は訓練に過学習し、テストで誤分類する。訓練の行を取り直して木を何本も作り、多数決でまとめる（バギング）と、1本ずつの誤りが打ち消し合い、よく当たる。多数決でまとめた森でも、どの列が効いたかは重要度で読める</li>
 <li>重要概念（統計）：バギング。訓練の行を取り直して木を何本も作り、多数決でまとめる</li>
 <li>重要概念（Python）：関数。何度もやりたい手順に名前を付けて<code>def</code>でまとめ、引数を替えて呼び出す。結果は<code>return</code>で返す</li>
 <li>ランダムフォレストは、バギングに、分かれ目ごとの列の無作為選択を足した手法</li>

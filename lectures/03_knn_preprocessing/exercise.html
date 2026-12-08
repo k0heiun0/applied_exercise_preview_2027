@@ -3248,7 +3248,7 @@ window.Quarto = {
 <hr>
 <section id="前回からの接続" class="level2">
 <h2 class="anchored" data-anchor-id="前回からの接続">前回からの接続</h2>
-<p>前回は、体重の問いを重ねて分ける決定木（decision tree）で、動物の最大寿命を当てました。木は深くするほど訓練の種では当たるのに、まだ見ていないテストの種では外れました。作るのに使ったデータの成績は信じず、分けておいたテストのデータで測る、という考えでした。</p>
+<p>前回は、体重の問いを重ねて分ける決定木（decision tree）で、動物の最大寿命を当てました。木は深くするほど、訓練の種では誤差が小さくなるのに、まだ見ていないテストの種では大きくなりました。作るのに使ったデータの成績は信じず、分けておいたテストのデータで測る、という考えでした。</p>
 <p>前回の最後の問いは、問いで分けるのではなく、よく似たものの値をそのまま借りて当てるとしたら、何に気をつければよいか、でした。今日は、その手法、k近傍法を使います。</p>
 <hr>
 </section>
@@ -3274,16 +3274,16 @@ window.Quarto = {
 </section>
 <section id="最後に出す答え" class="level3">
 <h3 class="anchored" data-anchor-id="最後に出す答え">最後に出す答え</h3>
-<p>似た部屋の料金を借りて当てると、まだ見ていない部屋の1泊の料金は、何円外れるか。そのために、どんな下ごしらえが要るか、です。</p>
+<p>似た部屋の料金を借りて当てると、まだ見ていない部屋の1泊の料金の誤差は、何円か。そのために、どんな下ごしらえが要るか、です。</p>
 </section>
 <section id="今日の一周結果だけ先に" class="level3">
 <h3 class="anchored" data-anchor-id="今日の一周結果だけ先に">今日の一周（結果だけ先に）</h3>
 <p>コードの説明はあとにして、今日の解析を、結果だけで一度通して見ておきます。</p>
 <ol type="1">
 <li>表を読む：1行が1部屋、32361件。料金は最大5449800円。貸切で10万円以下の26433件を使います。</li>
-<li>似た部屋を借りる：定員が近い10部屋の料金の平均で答えると、テストの外れは9124円です。全部の部屋に中央値で答えると10838円です。</li>
+<li>似た部屋を借りる：定員が近い10部屋の料金の平均で答えると、テストの誤差は9124円です。全部の部屋に中央値で答えると10838円です。</li>
 <li>欠測を見つける：寝室数も使おうとすると、欠測があって動きません。寝室数が欠けているのは、定員の小さい部屋です。</li>
-<li>補う：答えの分かるベッド数を隠して補うと、平均で埋めた外れは1.60台、定員などから推測して補った外れは0.75台です。</li>
+<li>補う：答えの分かるベッド数を隠して補うと、平均で埋めた誤差は1.60台、定員などから推測して補った誤差は0.75台です。</li>
 <li>スケールをそろえる：意外な点。部屋の大きさの4列なら9119円なのに、予約可能日数・レビュー数・ホストの掲載数を足すと、9856円に悪くなりました。列のスケールをそろえると、8612円に縮みます。</li>
 </ol>
 <p>このあと、この5つの段の中身を、1つずつ開けていきます。</p>
@@ -3322,7 +3322,7 @@ window.Quarto = {
 <tr class="even">
 <td>補う（4節）</td>
 <td>欠けた値を、何で補う？</td>
-<td>平均値補完と回帰補完で、答えの分かる値を隠して補い、外れを比べる</td>
+<td>平均値補完と回帰補完で、答えの分かる値を隠して補い、誤差を比べる</td>
 </tr>
 <tr class="odd">
 <td>スケールをそろえる（5節）</td>
@@ -3349,7 +3349,7 @@ window.Quarto = {
 <ul>
 <li>k近傍法が、近い順にk件の値の平均で答えることを説明できる</li>
 <li><code>if</code>で、条件が成り立つときだけ処理を実行できる</li>
-<li>欠測のある列を見つけ、平均値補完（imputation）と回帰補完の違いを、隠した値の外れで比べられる</li>
+<li>欠測のある列を見つけ、平均値補完（imputation）と回帰補完の違いを、隠した値の誤差で比べられる</li>
 <li>距離で測る手法では、標準化（standardization）でスケールをそろえる理由を説明できる</li>
 <li>前処理（preprocessing）を訓練データで決め、テストにも同じように当てられる</li>
 </ul>
@@ -3835,7 +3835,7 @@ Name: 料金, dtype: bool</code></pre>
 <p>ここから、段2「似た部屋を借りる」（2節）です。使う部屋が決まりました。では、似た部屋の料金を借りて答えると、どこまで当たるでしょうか。</p>
 <section id="お手本訓練とテストに分ける" class="level3">
 <h3 class="anchored" data-anchor-id="お手本訓練とテストに分ける">お手本：訓練とテストに分ける</h3>
-<p>前回と同じく、部屋を訓練7割とテスト3割に分けます。訓練の部屋だけを使って答え、テストの部屋で外れを測ります。</p>
+<p>前回と同じく、部屋を訓練7割とテスト3割に分けます。訓練の部屋だけを使って答え、テストの部屋で誤差を測ります。</p>
 <ul>
 <li>役割：部屋を訓練とテストに分ける</li>
 <li>入力：表<code>df</code></li>
@@ -3860,7 +3860,7 @@ Name: 料金, dtype: bool</code></pre>
 </section>
 <section id="お手本中央値で答えると" class="level3">
 <h3 class="anchored" data-anchor-id="お手本中央値で答えると">お手本：中央値で答えると</h3>
-<p>比べる相手として、どの部屋にも訓練の料金の中央値と答えたときの、テストの外れ（平均絶対誤差、MAE）を出します。料金には極端に高い部屋があるので、平均ではなく中央値を使います。</p>
+<p>比べる相手として、どの部屋にも訓練の料金の中央値と答えたときの、テストの誤差（平均絶対誤差、MAE）を出します。料金には極端に高い部屋があるので、平均ではなく中央値を使います。</p>
 <div id="f427be73" class="cell" data-execution_count="11">
 <div class="sourceCode cell-code" id="cb17"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a>pred0 <span class="op">=</span> train[<span class="st">&#39;料金&#39;</span>].median()</span>
 <span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="bu">round</span>(pred0))</span>
@@ -3875,7 +3875,7 @@ Name: 料金, dtype: bool</code></pre>
 <ul>
 <li>1行目：訓練の料金の中央値を<code>pred0</code>にしまう</li>
 <li>2行目：20000円</li>
-<li>3行目：テストの外れ。10838円</li>
+<li>3行目：テストの誤差。10838円</li>
 </ul>
 </section>
 </section>
@@ -3993,7 +3993,7 @@ Name: 料金, dtype: bool</code></pre>
 </tr>
 <tr class="even">
 <td>似た部屋を借りる（2節）</td>
-<td>定員だけで近い10部屋の平均を答えると、テストの外れは9124円（中央値で答えると10838円）</td>
+<td>定員だけで近い10部屋の平均を答えると、テストの誤差は9124円（中央値で答えると10838円）</td>
 </tr>
 <tr class="odd">
 <td>欠測を見つける（3節）</td>
@@ -4015,7 +4015,7 @@ Name: 料金, dtype: bool</code></pre>
 </section>
 <section id="寝室数も使いたいなぜ動かない" class="level2">
 <h2 class="anchored" data-anchor-id="寝室数も使いたいなぜ動かない">3. 寝室数も使いたい。なぜ動かない？</h2>
-<p>ここから、段3「欠測を見つける」（3節）です。定員だけで、近い10部屋の料金を借りると、9124円の外れでした。では、寝室数・ベッド数・バスルーム数も使えば、もっと似た部屋を探せるはずです。ところが、そのまま足すと、動きません。</p>
+<p>ここから、段3「欠測を見つける」（3節）です。定員だけで、近い10部屋の料金を借りると、9124円の誤差でした。では、寝室数・ベッド数・バスルーム数も使えば、もっと似た部屋を探せるはずです。ところが、そのまま足すと、動きません。</p>
 <section id="寝室数を足すと止まる" class="level3">
 <h3 class="anchored" data-anchor-id="寝室数を足すと止まる">寝室数を足すと、止まる</h3>
 <p><code>knn.fit(train[[&#39;定員&#39;, &#39;寝室数&#39;]], train[&#39;料金&#39;])</code>のように列を足して実行すると、次のエラーで止まります。</p>
@@ -4198,7 +4198,7 @@ Name: 料金, dtype: bool</code></pre>
 </tr>
 <tr class="even">
 <td>似た部屋を借りる（2節）</td>
-<td>定員だけで近い10部屋の平均を答えると、テストの外れは9124円（中央値で答えると10838円）</td>
+<td>定員だけで近い10部屋の平均を答えると、テストの誤差は9124円（中央値で答えると10838円）</td>
 </tr>
 <tr class="odd">
 <td>欠測を見つける（3節）</td>
@@ -4232,14 +4232,14 @@ Name: 料金, dtype: bool</code></pre>
 </section>
 <section id="答えの分かる値をわざと隠す" class="level3">
 <h3 class="anchored" data-anchor-id="答えの分かる値をわざと隠す">答えの分かる値を、わざと隠す</h3>
-<p>そこで、4つの列がすべて入っている部屋を集め、ベッド数の一部をわざと隠して欠測にします。隠した値の答えは分かっているので、補った値との差で、補完の外れを測れます。前回の、テストの部屋を取っておくのと同じ考えです。</p>
+<p>そこで、4つの列がすべて入っている部屋を集め、ベッド数の一部をわざと隠して欠測にします。隠した値の答えは分かっているので、補った値との差で、補完の誤差を測れます。前回の、テストの部屋を取っておくのと同じ考えです。</p>
 <p>隠すのは練習のためで、隠す割合（2割）は、実際の欠測（約4%）より大きくしています。</p>
-<div id="1a41233c" class="cell" data-tags="[&quot;remove-input&quot;]" data-execution_count="22">
+<div id="cf400e49" class="cell" data-tags="[&quot;remove-input&quot;]" data-execution_count="22">
 <div class="cell-output cell-output-stdout">
 <pre><code>道具の準備完了</code></pre>
 </div>
 </div>
-<p><code>make_missing(表, 列名, 割合)</code>は、表の列の値を、割合だけ隠して欠測にした表と、隠した数を返します。<code>score_fill</code>は、そのあと2つの補完で補い、外れを返します。中身は読み飛ばしてかまいません。</p>
+<p><code>make_missing(表, 列名, 割合)</code>は、表の列の値を、割合だけ隠して欠測にした表と、隠した数を返します。<code>score_fill</code>は、そのあと2つの補完で補い、誤差を返します。中身は読み飛ばしてかまいません。</p>
 </section>
 <section id="お手本ベッド数を2割隠す" class="level3">
 <h3 class="anchored" data-anchor-id="お手本ベッド数を2割隠す">お手本：ベッド数を2割隠す</h3>
@@ -4270,9 +4270,9 @@ Name: 料金, dtype: bool</code></pre>
 <section id="お手本平均値補完" class="level3">
 <h3 class="anchored" data-anchor-id="お手本平均値補完">お手本：平均値補完</h3>
 <ul>
-<li>役割：隠したベッド数を、平均で埋め、隠した値との外れを出す</li>
+<li>役割：隠したベッド数を、平均で埋め、隠した値との誤差を出す</li>
 <li>入力：<code>masked</code>・<code>full</code></li>
-<li>出力：埋めた値と外れ</li>
+<li>出力：埋めた値と誤差</li>
 </ul>
 <div id="ad5ac065" class="cell" data-execution_count="24">
 <div class="sourceCode cell-code" id="cb41"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb41-1"><a href="#cb41-1" aria-hidden="true" tabindex="-1"></a>imp_mean <span class="op">=</span> SimpleImputer(strategy<span class="op">=</span><span class="st">&#39;mean&#39;</span>)</span>
@@ -4294,16 +4294,16 @@ Name: 料金, dtype: bool</code></pre>
 <li>3行目：列ごとの平均を求め（<code>fit</code>）、欠測を埋めた表を<code>filled_mean</code>にしまう（<code>fit_transform</code>）</li>
 <li>4行目：埋めた値。残っているベッド数の平均3.13台</li>
 <li>5行目：埋めた表と答えの差の大きさを、部屋ごとに出す。隠していない部屋の差は0</li>
-<li>6行目：差の合計を隠した数で割る。隠した部屋の外れの平均。1.60台</li>
+<li>6行目：差の合計を隠した数で割る。隠した部屋の誤差の平均。1.60台</li>
 </ul>
 </section>
 </section>
 <section id="お手本回帰補完" class="level3">
 <h3 class="anchored" data-anchor-id="お手本回帰補完">お手本：回帰補完</h3>
 <ul>
-<li>役割：隠したベッド数を、定員・寝室数・バスルーム数から線形回帰で推測して埋め、外れを出す</li>
+<li>役割：隠したベッド数を、定員・寝室数・バスルーム数から線形回帰で推測して埋め、誤差を出す</li>
 <li>入力：<code>masked</code>・<code>full</code></li>
-<li>出力：外れ</li>
+<li>出力：誤差</li>
 </ul>
 <div id="e1d7a5f1" class="cell" data-execution_count="25">
 <div class="sourceCode cell-code" id="cb43"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb43-1"><a href="#cb43-1" aria-hidden="true" tabindex="-1"></a>imp_reg <span class="op">=</span> IterativeImputer(estimator<span class="op">=</span>LinearRegression(),</span>
@@ -4322,9 +4322,9 @@ Name: 料金, dtype: bool</code></pre>
 <li>1・2行目：ほかの列から回帰で推測して埋める道具を作る（<code>IterativeImputer</code>。推測に使う式を<code>estimator=LinearRegression()</code>で線形回帰にする）</li>
 <li>3行目：結果を表で返す設定</li>
 <li>4行目：欠けていない部屋で回帰の式を求め、その式で欠測を埋める</li>
-<li>5・6行目：隠した部屋の外れの平均。0.75台</li>
+<li>5・6行目：隠した部屋の誤差の平均。0.75台</li>
 </ul>
-<p>平均値補完の1.60台に対して、回帰補完は0.75台です。外れが半分以下になりました。</p>
+<p>平均値補完の1.60台に対して、回帰補完は0.75台です。誤差が半分以下になりました。</p>
 <div id="b4340665" class="cell" data-cellview="form" data-jupyter="{&quot;source_hidden&quot;:true}" data-tags="[&quot;remove-input&quot;]" data-execution_count="26">
 <div class="cell-output cell-output-display">
 <div>
@@ -4350,10 +4350,10 @@ Name: 料金, dtype: bool</code></pre>
 </section>
 <section id="todo④隠す割合を替える予想-実行-比べる" class="level3">
 <h3 class="anchored" data-anchor-id="todo④隠す割合を替える予想-実行-比べる">TODO④：隠す割合を替える（予想 → 実行 → 比べる）</h3>
-<p>下のセルは、隠す割合を0.05・0.2・0.4と替えて、平均値補完と回帰補完の外れを表示します。<code>if</code>の条件が空欄<code>____</code>です。</p>
-<p>まず、予想を書いてください。隠す割合を増やすと、2つの外れはどう変わるでしょうか。回帰補完のほうが小さいのは、どの割合でしょうか。</p>
+<p>下のセルは、隠す割合を0.05・0.2・0.4と替えて、平均値補完と回帰補完の誤差を表示します。<code>if</code>の条件が空欄<code>____</code>です。</p>
+<p>まず、予想を書いてください。隠す割合を増やすと、2つの誤差はどう変わるでしょうか。回帰補完のほうが小さいのは、どの割合でしょうか。</p>
 <p>（ここに予想を書く）</p>
-<p>予想を書いたら、<code>if ____:</code>の空欄に、「回帰補完の外れ<code>err_reg</code>が、平均値補完の外れ<code>err_mean</code>より小さい」という条件を書いて実行してください。</p>
+<p>予想を書いたら、<code>if ____:</code>の空欄に、「回帰補完の誤差<code>err_reg</code>が、平均値補完の誤差<code>err_mean</code>より小さい」という条件を書いて実行してください。</p>
 <details>
 <summary>
 ヒント（詰まったら開く）
@@ -4364,20 +4364,20 @@ Name: 料金, dtype: bool</code></pre>
 <li><code>if</code>の行の最後の<code>:</code>は消さないでください</li>
 </ul>
 </details>
-<div id="afc4bdbc" class="cell" data-execution_count="27">
+<div id="3b60e596" class="cell" data-execution_count="27">
 <div class="sourceCode cell-code" id="cb46"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb46-1"><a href="#cb46-1" aria-hidden="true" tabindex="-1"></a><span class="co"># </span><span class="al">TODO</span><span class="co">: if の空欄に、err_reg が err_mean より小さいという条件を書く</span></span>
 <span id="cb46-2"><a href="#cb46-2" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> rate <span class="kw">in</span> [<span class="fl">0.05</span>, <span class="fl">0.2</span>, <span class="fl">0.4</span>]:</span>
 <span id="cb46-3"><a href="#cb46-3" aria-hidden="true" tabindex="-1"></a>    err_mean, err_reg <span class="op">=</span> score_fill(full, <span class="st">&#39;ベッド数&#39;</span>, rate)</span>
 <span id="cb46-4"><a href="#cb46-4" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(rate, err_mean, err_reg)</span>
 <span id="cb46-5"><a href="#cb46-5" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> ____:</span>
-<span id="cb46-6"><a href="#cb46-6" aria-hidden="true" tabindex="-1"></a>        <span class="bu">print</span>(<span class="st">&#39;  回帰補完のほうが外れが小さい&#39;</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb46-6"><a href="#cb46-6" aria-hidden="true" tabindex="-1"></a>        <span class="bu">print</span>(<span class="st">&#39;  回帰補完のほうが誤差が小さい&#39;</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
 </section>
 <section id="やってみよう予想と比べる-3" class="level3">
 <h3 class="anchored" data-anchor-id="やってみよう予想と比べる-3">やってみよう：予想と比べる</h3>
-<p>実行した結果を、予想と比べてください。2つの外れは、割合でどう変わりましたか。</p>
+<p>実行した結果を、予想と比べてください。2つの誤差は、割合でどう変わりましたか。</p>
 <p>（ここに答えを書く）</p>
-<p>平均値補完は1.58・1.60・1.61台、回帰補完は0.72・0.75・0.74台です。どの割合でも、回帰補完のほうが外れが小さく、3回とも表示されます。平均値補完は、隠す割合によらず、外れが大きいままです。</p>
+<p>平均値補完は1.58・1.60・1.61台、回帰補完は0.72・0.75・0.74台です。どの割合でも、回帰補完のほうが誤差が小さく、3回とも表示されます。平均値補完は、隠す割合によらず、誤差が大きいままです。</p>
 </section>
 <section id="ここまでで分かったこと-3" class="level3">
 <h3 class="anchored" data-anchor-id="ここまでで分かったこと-3">ここまでで分かったこと</h3>
@@ -4399,7 +4399,7 @@ Name: 料金, dtype: bool</code></pre>
 </tr>
 <tr class="even">
 <td>似た部屋を借りる（2節）</td>
-<td>定員だけで近い10部屋の平均を答えると、テストの外れは9124円（中央値で答えると10838円）</td>
+<td>定員だけで近い10部屋の平均を答えると、テストの誤差は9124円（中央値で答えると10838円）</td>
 </tr>
 <tr class="odd">
 <td>欠測を見つける（3節）</td>
@@ -4407,7 +4407,7 @@ Name: 料金, dtype: bool</code></pre>
 </tr>
 <tr class="even">
 <td>補う（4節）</td>
-<td>隠したベッド数を、平均値補完は1.60台、回帰補完は0.75台の外れで当てる</td>
+<td>隠したベッド数を、平均値補完は1.60台、回帰補完は0.75台の誤差で当てる</td>
 </tr>
 <tr class="odd">
 <td>スケールをそろえる（5節）</td>
@@ -4480,7 +4480,7 @@ Name: 料金, dtype: bool</code></pre>
 </section>
 <section id="意外な点列を足したら悪くなった" class="level3">
 <h3 class="anchored" data-anchor-id="意外な点列を足したら悪くなった">意外な点：列を足したら、悪くなった</h3>
-<p>4列で9119円だったのが、7列で9856円に増えました。中央値で答える10838円に近づいています。手がかりを足したのに、外れが大きくなりました。</p>
+<p>4列で9119円だったのが、7列で9856円に増えました。中央値で答える10838円に近づいています。手がかりを足したのに、誤差が大きくなりました。</p>
 </section>
 <section id="距離の内訳" class="level3">
 <h3 class="anchored" data-anchor-id="距離の内訳">距離の内訳</h3>
@@ -4579,7 +4579,7 @@ Name: 予約可能日数, dtype: float64</code></pre>
 <pre><code>平均値補完のときのMAE： 8635</code></pre>
 </div>
 </div>
-<p>同じ手順で、補完だけを平均値補完に替えると、8635円です。料金の外れは、ほとんど変わりません。欠測が5%前後しかないからです。</p>
+<p>同じ手順で、補完だけを平均値補完に替えると、8635円です。料金の誤差は、ほとんど変わりません。欠測が5%前後しかないからです。</p>
 <blockquote class="blockquote">
 <p>今日の重要概念（統計）：前処理</p>
 <p>距離で測る手法はスケールをそろえ（標準化）、欠測は1つの値で埋めずにほかの列から推測して補う（回帰補完）。整え方は訓練データで決め、テストにも同じように当てる。</p>
@@ -4634,7 +4634,7 @@ Name: 予約可能日数, dtype: float64</code></pre>
 30345   4 1.00  2.00    1.00     169     19       86  13500 25430.00</code></pre>
 </div>
 </div>
-<p>予測が近い部屋もあれば、1万円以上外れる部屋もあります。駅からの近さや部屋の新しさのように、この表にない条件も、料金を動かしているはずです。</p>
+<p>予測が近い部屋もあれば、1万円以上ずれる部屋もあります。駅からの近さや部屋の新しさのように、この表にない条件も、料金を動かしているはずです。</p>
 <blockquote class="blockquote">
 <p>重要：標準化は、列ごとに平均を引いて標準偏差で割り、スケールをそろえる。距離で測る手法（k近傍法など）では、スケールの大きい列が距離を独り占めしないように、必ず考える。</p>
 </blockquote>
@@ -4659,7 +4659,7 @@ Name: 予約可能日数, dtype: float64</code></pre>
 </tr>
 <tr class="even">
 <td>似た部屋を借りる（2節）</td>
-<td>定員だけで近い10部屋の平均を答えると、テストの外れは9124円（中央値で答えると10838円）</td>
+<td>定員だけで近い10部屋の平均を答えると、テストの誤差は9124円（中央値で答えると10838円）</td>
 </tr>
 <tr class="odd">
 <td>欠測を見つける（3節）</td>
@@ -4667,7 +4667,7 @@ Name: 予約可能日数, dtype: float64</code></pre>
 </tr>
 <tr class="even">
 <td>補う（4節）</td>
-<td>隠したベッド数を、平均値補完は1.60台、回帰補完は0.75台の外れで当てる</td>
+<td>隠したベッド数を、平均値補完は1.60台、回帰補完は0.75台の誤差で当てる</td>
 </tr>
 <tr class="odd">
 <td>スケールをそろえる（5節）</td>
@@ -4675,7 +4675,7 @@ Name: 予約可能日数, dtype: float64</code></pre>
 </tr>
 </tbody>
 </table>
-<p>まだ言えないこと：欠測は5%前後なので、平均値補完でも、料金の外れはほとんど変わりません（試すと8635円）。欠測の多いデータでは、差が開きます。また、kの値（10）と列の選び方は、テストの外れを見て決めました。</p>
+<p>まだ言えないこと：欠測は5%前後なので、平均値補完でも、料金の誤差はほとんど変わりません（試すと8635円）。欠測の多いデータでは、差が開きます。また、kの値（10）と列の選び方は、テストの誤差を見て決めました。</p>
 <hr>
 </section>
 </section>
@@ -4688,7 +4688,7 @@ Name: 予約可能日数, dtype: float64</code></pre>
 <li>3節で、<code>if n &gt; 0:</code>は、何を決めましたか？</li>
 <li>3節で、寝室数が欠けたのは、どんな部屋でしたか？</li>
 <li>4節で、平均値補完と回帰補完の良し悪しを、どうやって測りましたか？</li>
-<li>5節で、列を足したのに外れが大きくなったのは、なぜですか？</li>
+<li>5節で、列を足したのに誤差が大きくなったのは、なぜですか？</li>
 </ul>
 <hr>
 </section>

@@ -3282,7 +3282,7 @@ window.Quarto = {
 </section>
 <section id="最後に出す答え" class="level3">
 <h3 class="anchored" data-anchor-id="最後に出す答え">最後に出す答え</h3>
-<p>光のスペクトルから、脂肪の割合をどれくらいの外れで当てられるか（交差検証のMAE）です。そして、どの波長が脂肪を教えているかです。</p>
+<p>光のスペクトルから、脂肪の割合をどれくらいの誤差で当てられるか（交差検証のMAE）です。そして、どの波長が脂肪を教えているかです。</p>
 </section>
 <section id="今日の一周結果だけ先に" class="level3">
 <h3 class="anchored" data-anchor-id="今日の一周結果だけ先に">今日の一周（結果だけ先に）</h3>
@@ -3793,7 +3793,7 @@ DATA_DIR <span class="op">=</span> (<span class="st">&#39;https://raw.githubuser
 </section>
 <section id="お手本平均で答えると" class="level3">
 <h3 class="anchored" data-anchor-id="お手本平均で答えると">お手本：平均で答えると</h3>
-<p>比べる相手として、どの肉にも脂肪の平均と答えたときの外れを出します。</p>
+<p>比べる相手として、どの肉にも脂肪の平均と答えたときの誤差を出します。</p>
 <div id="06d07ca1" class="cell" data-execution_count="8">
 <div class="sourceCode cell-code" id="cb12"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="bu">round</span>((df[<span class="st">&#39;脂肪&#39;</span>] <span class="op">-</span> df[<span class="st">&#39;脂肪&#39;</span>].mean()).<span class="bu">abs</span>().mean(), <span class="dv">2</span>))</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-stdout">
@@ -3805,13 +3805,13 @@ DATA_DIR <span class="op">=</span> (<span class="st">&#39;https://raw.githubuser
 <ul>
 <li>1行目：脂肪から平均を引いた差の絶対値を、120個で平均する。12.24%</li>
 </ul>
-<p>光だけで、外れを12.24%から4.01%まで縮めました。</p>
+<p>光だけで、誤差を12.24%から4.01%まで縮めました。</p>
 </section>
 </section>
 <section id="お手本訓練の肉では" class="level3">
 <h3 class="anchored" data-anchor-id="お手本訓練の肉では">お手本：訓練の肉では？</h3>
 <ul>
-<li>役割：120個すべてで式を作り、その120個（訓練）での外れを測る</li>
+<li>役割：120個すべてで式を作り、その120個（訓練）での誤差を測る</li>
 <li>入力：表<code>df</code>、波長の列<code>waves</code></li>
 <li>出力：訓練でのMAE</li>
 </ul>
@@ -3829,7 +3829,7 @@ DATA_DIR <span class="op">=</span> (<span class="st">&#39;https://raw.githubuser
 <ul>
 <li>1・2行目：線形回帰の道具を作り、120個すべてで当てはめる</li>
 <li>3行目：同じ120個を予測する</li>
-<li>4行目：訓練の外れ。0.73%</li>
+<li>4行目：訓練の誤差。0.73%</li>
 </ul>
 <p>訓練の肉では0.73%で、ほぼ当たっています。まだ見ていない肉（交差検証）では4.01%です。係数が101個もあると、式を作った肉に合わせすぎます（第2回）。</p>
 </section>
@@ -3868,7 +3868,7 @@ DATA_DIR <span class="op">=</span> (<span class="st">&#39;https://raw.githubuser
 <section id="todo①使う波長を替える予想-実行-比べる" class="level3">
 <h3 class="anchored" data-anchor-id="todo①使う波長を替える予想-実行-比べる">TODO①：使う波長を替える（予想 → 実行 → 比べる）</h3>
 <p>下のセルは、<code>cols_x</code>にしまった列だけで線形回帰を作り、交差検証のMAEと係数を表示します。</p>
-<p>まず、予想を書いてください。隣の3本（930・932・934nm）にすると、外れはどうなるでしょうか。100本の4.01%と比べて、どうでしょうか。</p>
+<p>まず、予想を書いてください。隣の3本（930・932・934nm）にすると、誤差はどうなるでしょうか。100本の4.01%と比べて、どうでしょうか。</p>
 <p>（ここに予想を書く）</p>
 <p>予想を書いたら、1行目の<code>[&#39;930&#39;]</code>を<code>[&#39;930&#39;, &#39;932&#39;, &#39;934&#39;]</code>に替えて実行してください。</p>
 <div id="3e5c809a" class="cell" data-execution_count="11">
@@ -3888,7 +3888,7 @@ DATA_DIR <span class="op">=</span> (<span class="st">&#39;https://raw.githubuser
 </section>
 <section id="やってみよう予想と比べる" class="level3">
 <h3 class="anchored" data-anchor-id="やってみよう予想と比べる">やってみよう：予想と比べる</h3>
-<p>実行した結果を、予想と比べてください。3本の外れは、1本や100本と比べてどうでしたか。3本の係数を見て、気づいたことも書いてください。</p>
+<p>実行した結果を、予想と比べてください。3本の誤差は、1本や100本と比べてどうでしたか。3本の係数を見て、気づいたことも書いてください。</p>
 <p>（ここに答えを書く）</p>
 <p>隣の3本では3.15%で、100本の4.01%より小さくなります。列を増やせば当たるわけではありません。</p>
 <p>3本の係数は−3.3、6.6、−3.3で、足すと0です。曲線全体が上下しても予測は変わらず、932nmが両隣より尖っているかどうか（山の形）だけを見ています。1本の吸収の高さは、肉の厚みなどで曲線ごと上下するので、1本だけでは脂肪を教えてくれません。</p>
@@ -4013,11 +4013,11 @@ DATA_DIR <span class="op">=</span> (<span class="st">&#39;https://raw.githubuser
 </section>
 <section id="ペナルティを足す" class="level3">
 <h3 class="anchored" data-anchor-id="ペナルティを足す">ペナルティを足す</h3>
-<p>普通の線形回帰は、外れの二乗の和が最小になるように係数を決めました（第1回）。そこで、係数の二乗の和に<span class="math inline">\(\alpha\)</span>を掛けて足し、その合計が最小になるように係数を決めます。</p>
+<p>普通の線形回帰は、残差（residual）の二乗和が最小になるように係数を決めました（第1回）。そこで、係数の二乗の和に<span class="math inline">\(\alpha\)</span>を掛けて足し、その合計が最小になるように係数を決めます。</p>
 <p><span class="math display">\[
 \sum_{i=1}^{n} (y_i - \hat{y}_i)^2 + \alpha \sum_{j=1}^{100} b_j^2
 \]</span></p>
-<p>係数が大きいほど、ペナルティが重くなります。外れを小さくしたいが、係数も大きくしたくない。その折り合いで係数を決めます。</p>
+<p>係数が大きいほど、ペナルティが重くなります。誤差を小さくしたいが、係数も大きくしたくない。その折り合いで係数を決めます。</p>
 <div id="9144e518" class="cell" data-cellview="form" data-jupyter="{&quot;source_hidden&quot;:true}" data-tags="[&quot;remove-input&quot;]" data-execution_count="15">
 <div class="cell-output cell-output-display">
 <div>
@@ -4027,7 +4027,7 @@ DATA_DIR <span class="op">=</span> (<span class="st">&#39;https://raw.githubuser
 </div>
 </div>
 </div>
-<p>係数が1つの式で見ると、ペナルティなしでは谷底（いちばん外れが小さい係数）は<span class="math inline">\(b = 2\)</span>です。ペナルティを足すと、<span class="math inline">\(\alpha\)</span>を大きくするほど、谷底が0に近づきます。係数が縮みます。</p>
+<p>係数が1つの式で見ると、ペナルティなしでは谷底（いちばん誤差が小さい係数）は<span class="math inline">\(b = 2\)</span>です。ペナルティを足すと、<span class="math inline">\(\alpha\)</span>を大きくするほど、谷底が0に近づきます。係数が縮みます。</p>
 <p>係数にペナルティをかけて縮めることを、正則化（regularization）と呼びます。二乗の和のペナルティをかけた線形回帰を、リッジ回帰（ridge）と呼びます。<span class="math inline">\(\alpha\)</span>はペナルティの強さで、0なら普通の線形回帰、大きいほど係数は0に近づきます。似た列どうしで、手柄を小さく分け合う係数が選ばれます。</p>
 </section>
 <section id="お手本リッジで交差検証" class="level3">
@@ -4057,7 +4057,7 @@ DATA_DIR <span class="op">=</span> (<span class="st">&#39;https://raw.githubuser
 <li>3・4行目：1節と同じ組で交差検証する</li>
 <li>5・6行目：5つの組のMAEと、その平均。2.11%</li>
 </ul>
-<p>普通の式は、組ごとに5.74・5.24・3.13・3.11・2.81でした。5つの組すべてで、リッジの外れが小さくなりました。平均は4.01%から2.11%です。</p>
+<p>普通の式は、組ごとに5.74・5.24・3.13・3.11・2.81でした。5つの組すべてで、リッジの誤差が小さくなりました。平均は4.01%から2.11%です。</p>
 </section>
 </section>
 <section id="お手本係数を描き比べる" class="level3">
@@ -4304,7 +4304,7 @@ DATA_DIR <span class="op">=</span> (<span class="st">&#39;https://raw.githubuser
 <li>2行目：横軸を、10倍ごとに等しい幅にする（<code>xscale(&#39;log&#39;)</code>）</li>
 <li>3〜5行目：軸の名前を付けて表示する</li>
 </ul>
-<p><span class="math inline">\(\alpha = 0.1\)</span>の2.098がいちばん小さく、両側で外れが増えます。弱すぎても、強すぎても悪いのです。</p>
+<p><span class="math inline">\(\alpha = 0.1\)</span>の2.098がいちばん小さく、両側で誤差が増えます。弱すぎても、強すぎても悪いのです。</p>
 </section>
 </section>
 <section id="お手本いちばん小さいαを選ぶ" class="level3">
@@ -4797,8 +4797,8 @@ DATA_DIR <span class="op">=</span> (<span class="st">&#39;https://raw.githubuser
 <p>886〜898nm、928〜934nm、948〜952nmの3つの帯が、20回とも残りました。ラッソでは隣どうしで入れ替わっていた波長が、帯でまとめて選ばれます。</p>
 </section>
 </section>
-<section id="お手本エラスティックネットの外れ" class="level3">
-<h3 class="anchored" data-anchor-id="お手本エラスティックネットの外れ">お手本：エラスティックネットの外れ</h3>
+<section id="お手本エラスティックネットの誤差" class="level3">
+<h3 class="anchored" data-anchor-id="お手本エラスティックネットの誤差">お手本：エラスティックネットの誤差</h3>
 <div id="846e3db0" class="cell" data-execution_count="40">
 <div class="sourceCode cell-code" id="cb60"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb60-1"><a href="#cb60-1" aria-hidden="true" tabindex="-1"></a>enet <span class="op">=</span> ElasticNet(alpha<span class="op">=</span><span class="dv">100</span>, l1_ratio<span class="op">=</span><span class="fl">0.1</span>, max_iter<span class="op">=</span><span class="dv">100000</span>)</span>
 <span id="cb60-2"><a href="#cb60-2" aria-hidden="true" tabindex="-1"></a>scores <span class="op">=</span> <span class="op">-</span>cross_val_score(enet, df[waves], df[<span class="st">&#39;脂肪&#39;</span>], cv<span class="op">=</span>kf,</span>
@@ -4827,7 +4827,7 @@ r=0.5  3.16%（10本）  3.53%（12本）  4.54%（15本）
 r=1.0   3.35%（7本）   3.96%（5本）   6.17%（6本）</code></pre>
 </div>
 </div>
-<p>エラスティックネットには、<span class="math inline">\(\alpha\)</span>と<span class="math inline">\(r\)</span>の2つのハイパーパラメータがあります。<span class="math inline">\(\alpha\)</span>を3通り、<span class="math inline">\(r\)</span>を3通り並べると、組は<span class="math inline">\(3 \times 3 = 9\)</span>通りで、交差検証を9回します。表の数は、交差検証のMAEと、120個すべてで当てはめたときに残る波長の数です。<span class="math inline">\(\alpha\)</span>を小さくするほど外れは減りますが、残る波長は増えます。つまみが増えると、試す組は掛け算で増えます。</p>
+<p>エラスティックネットには、<span class="math inline">\(\alpha\)</span>と<span class="math inline">\(r\)</span>の2つのハイパーパラメータがあります。<span class="math inline">\(\alpha\)</span>を3通り、<span class="math inline">\(r\)</span>を3通り並べると、組は<span class="math inline">\(3 \times 3 = 9\)</span>通りで、交差検証を9回します。表の数は、交差検証のMAEと、120個すべてで当てはめたときに残る波長の数です。<span class="math inline">\(\alpha\)</span>を小さくするほど誤差は減りますが、残る波長は増えます。つまみが増えると、試す組は掛け算で増えます。</p>
 <div id="d1e9b661" class="cell" data-cellview="form" data-jupyter="{&quot;source_hidden&quot;:true}" data-tags="[&quot;remove-input&quot;]" data-execution_count="42">
 <div class="cell-output cell-output-display">
 <div>
@@ -4921,9 +4921,9 @@ r=1.0   3.35%（7本）   3.96%（5本）   6.17%（6本）</code></pre>
 </table>
 <p>5つの段がそろい、今日の問いに答えられます。</p>
 </section>
-<section id="答え外れ2ほどで分かる脂肪を教えるのは930nmのまわり" class="level3">
-<h3 class="anchored" data-anchor-id="答え外れ2ほどで分かる脂肪を教えるのは930nmのまわり">答え：外れ2%ほどで分かる。脂肪を教えるのは930nmのまわり</h3>
-<p>光のスペクトルだけで、脂肪の割合は、交差検証で平均2.098%の外れで当たります（リッジ、<span class="math inline">\(\alpha = 0.1\)</span>）。平均で答える12.24%の、6分の1ほどです。</p>
+<section id="答え誤差2ほどで分かる脂肪を教えるのは930nmのまわり" class="level3">
+<h3 class="anchored" data-anchor-id="答え誤差2ほどで分かる脂肪を教えるのは930nmのまわり">答え：誤差2%ほどで分かる。脂肪を教えるのは930nmのまわり</h3>
+<p>光のスペクトルだけで、脂肪の割合は、交差検証で平均2.098%の誤差で当たります（リッジ、<span class="math inline">\(\alpha = 0.1\)</span>）。平均で答える12.24%の、6分の1ほどです。</p>
 <p>脂肪を教えているのは、930nmのまわりの帯です（エラスティックネット）。100本の普通の式の係数は、隣どうしで暴れて読めませんでした。ペナルティをかけて縮め、似た波長を束で選ぶと、化学の知識と合う波長が見えてきました。</p>
 </section>
 <section id="まだ言えないこと" class="level3">
@@ -4939,7 +4939,7 @@ r=1.0   3.35%（7本）   3.96%（5本）   6.17%（6本）</code></pre>
 <h2 class="anchored" data-anchor-id="目標に答えられたか">目標に答えられたか</h2>
 <ul>
 <li>今日の問いは「光のスペクトルから、肉の脂肪はどこまで分かるか。どの波長が脂肪を教えているか」でした。数と波長で答えられますか？</li>
-<li>1節で、100本の普通の式が、訓練では当たるのに、交差検証で外れたのはなぜですか？</li>
+<li>1節で、100本の普通の式が、訓練では当たるのに、交差検証で誤差が大きかったのはなぜですか？</li>
 <li>2節で、係数が読めなかったのはなぜですか？ ペナルティをかけると、係数はどうなりましたか？</li>
 <li>3節で、<span class="math inline">\(\alpha\)</span>はどうやって選びましたか？ 辞書は、そこで何の役に立ちましたか？</li>
 <li>4節で、ラッソの選んだ波長が、取り直すたびに入れ替わったのはなぜですか？</li>
