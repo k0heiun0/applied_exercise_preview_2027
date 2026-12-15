@@ -1,0 +1,12 @@
+Quick, Draw! データセット（The Quick, Draw! Dataset）
+出典: Google（Google Creative Lab）「The Quick Draw Dataset」
+URL: https://github.com/googlecreativelab/quickdraw-dataset
+ダウンロード: https://storage.googleapis.com/quickdraw_dataset/full/numpy_bitmap/ の apple.npy・bicycle.npy・cat.npy・clock.npy・fish.npy・umbrella.npy（各ファイルの先頭2,000枚だけを範囲指定で取得）
+ライセンス: CC BY 4.0（https://creativecommons.org/licenses/by/4.0/）。"This data made available by Google, Inc. under the Creative Commons Attribution 4.0 International license."
+クレジット表記の例: 「Quick, Draw! データセット」（Google, CC BY 4.0）を加工
+
+加工内容（tools/make_data/quickdraw.py で再現できる）:
+- ゲーム Quick, Draw! の参加者が、お題を見て20秒以内に描いた落書き（モデレーション済み）を、28×28画素に縮めた版（numpy_bitmap）を使った
+- 6つのお題それぞれのファイルの先頭500枚、計3,000枚（りんご・自転車・猫・時計・魚・傘の順）
+- 1枚を1行にし、28×28 の画素を左上から行ごとに並べた784列（p0〜p783）にした。値は濃さ（0〜255、大きいほど線が濃い）
+- 先頭の列「お題」に、お題の日本語（りんご・自転車・猫・時計・魚・傘）を付けた

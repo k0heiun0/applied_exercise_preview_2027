@@ -16,6 +16,7 @@
 | `gapminder.csv` | 国・年ごとの平均寿命、人口、一人当たりGDP | 1,704行 × 8列 | CC-BY（Gapminder Foundation） |
 | `heart.csv` | 心臓病診断の臨床指標と診断結果 | 303行 × 14列 | UCI（文献引用を要求） |
 | `kmnist_3000.csv.gz` | くずし字10字（お・き・す・つ・な・は・ま・や・れ・を）の画像3,000枚（28×28画素の濃さ0〜255、gzip 圧縮）。Kuzushiji-MNIST の訓練用から各字300枚 | 3,000行 × 785列 | CC BY-SA 4.0（CODH、クレジット表記。同じライセンスで配布） |
+| `quickdraw_3000.csv.gz` | Quick, Draw! の落書き6つのお題（りんご・自転車・猫・時計・魚・傘）の画像3,000枚（28×28画素の濃さ0〜255、gzip 圧縮）。各お題の先頭500枚 | 3,000行 × 785列 | CC BY 4.0（Google、クレジット表記） |
 | `nsw.csv` | 職業訓練の実験（くじ引きで訓練の有無を決めた445人の収入） | 445行 × 10列 | 文献引用（LaLonde 1986、Dehejia & Wahba 1999） |
 | `tecator.csv` | ひき肉240個の近赤外の吸収スペクトル（850〜1048nm、100本）と、化学分析で測った水分・脂肪・たんぱく質の割合 | 240行 × 103列 | パブリックドメイン（Tecator の許可文を添えて再配布可） |
 | `covertype.csv` | 米国コロラド州の国有林の30m四方の区画の、地図から求めた標高・傾斜・水辺や道路までの距離・日当たりと、森の種類（7種類）。Covertype から20,000区画を抜き出したもの | 20,000行 × 13列 | CC BY 4.0（UCI、文献引用） |
@@ -140,6 +141,12 @@
   *Deep Learning for Classical Japanese Literature*. arXiv:1812.01718。
   訓練用60,000枚から各字300枚を乱数のシード0で抜き出し、1枚を1行（784画素の濃さ0〜255）にして、
   ひらがなの列「字」を付けた（`tools/make_data/kmnist.py`）。このファイルも CC BY-SA 4.0 で配る。
+
+- **Quick, Draw!（落書き）**（`quickdraw_3000.csv.gz`）
+  Google「The Quick Draw Dataset」<https://github.com/googlecreativelab/quickdraw-dataset>（CC BY 4.0。
+  "This data made available by Google, Inc. under the Creative Commons Attribution 4.0 International license."）。
+  28×28画素の版（numpy_bitmap）から、6つのお題の各ファイルの先頭500枚を取り、1枚を1行（784画素の濃さ0〜255）にして、
+  日本語のお題の列「お題」を付けた（`tools/make_data/quickdraw.py`）。
 
 - **MovieLens**（第14回。ここには置かない）
   F. M. Harper and J. A. Konstan (2015). *The MovieLens Datasets: History and
