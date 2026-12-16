@@ -31,6 +31,9 @@
 | `rat_eye.csv` | ラットの目の遺伝子発現量（TRIM32 と200遺伝子） | 120行 × 202列 | 文献引用（Scheetz 2006、NCBI GEO） |
 | `rat_eye_full.csv.gz` | 同、全プローブ（gzip 圧縮） | 120行 × 31,100列 | 文献引用（Scheetz 2006、NCBI GEO） |
 | `rat_eye_genes.csv` | プローブと遺伝子の名前の対応（GPL1355） | 31,099行 × 3列 | NCBI GEO（制限なし） |
+| `japan_peaks.geojson` | 日本の山頂の位置（経度・緯度）と名前・標高（OpenStreetMap の natural=peak、元の文字のまま。標高の無い山頂を含む） | 17,615点 | ODbL 1.0（© OpenStreetMap contributors） |
+| `cancer_rnaseq.csv.gz` | 5種類のがんの遺伝子発現（TCGA Pan-Cancer から抜き出したもの）。先頭の列 type にがんの種類の略号、遺伝子の名前は番号（gene_0〜） | 801行 × 20,532列 | CC BY 4.0（UCI、文献引用） |
+| `esc10_sounds.csv.gz` | ESC-10の環境音400個（10種類×40個、5秒、1秒に8,000個の値に下げたint8、gzip圧縮）。列は種類・組・ファイル名・x0〜x39999 | 400行 × 40,003列 | CC BY 3.0（Piczak、Freesound の録音者ごとの帰属は ESC-50 の LICENSE） |
 
 各ファイルの詳しい出典・引用文献・加工内容は、同じディレクトリの
 `<名前>_SOURCE.txt` に記載しています。
@@ -147,6 +150,18 @@
   "This data made available by Google, Inc. under the Creative Commons Attribution 4.0 International license."）。
   28×28画素の版（numpy_bitmap）から、6つのお題の各ファイルの先頭500枚を取り、1枚を1行（784画素の濃さ0〜255）にして、
   日本語のお題の列「お題」を付けた（`tools/make_data/quickdraw.py`）。
+
+- **日本の山頂**（`japan_peaks.geojson`）
+  © OpenStreetMap contributors（ODbL 1.0）<https://www.openstreetmap.org/copyright>。
+  Overpass API で日本の natural=peak を取り、座標と name・ele だけを残した GeoJSON（2026-12-16 取得。`tools/make_data/japan_peaks.py`）。
+
+- **gene expression cancer RNA-Seq**（`cancer_rnaseq.csv.gz`）
+  S. Fiorini (2016). UCI Machine Learning Repository. <https://doi.org/10.24432/C5R88H>（CC BY 4.0）。
+  元の data.csv と labels.csv を1つの表にまとめ、値を小数1桁に丸めて gzip で縮めた。遺伝子も検体も外していない（`tools/make_data/cancer_rnaseq.py`）。
+
+- **ESC-10（環境音）**（`esc10_sounds.csv.gz`）
+  K. J. Piczak, "ESC: Dataset for Environmental Sound Classification" (ACM MM 2015, doi:10.1145/2733373.2806390) <https://github.com/karolpiczak/ESC-50>。
+  ESC-50 のうち CC BY 3.0 の ESC-10（esc10 列が True の400クリップ）だけを使う。8kHz に下げ（resample_poly(80,441)）、クリップごとに最大の絶対値で±127にそろえて int8 にし、日本語の種類名と fold（組）を付けた（`tools/make_data/esc10.py`）。クリップごとの帰属は ESC-50 の LICENSE と meta/esc50.csv にあり、「ファイル名」列から引ける。
 
 - **MovieLens**（第14回。ここには置かない）
   F. M. Harper and J. A. Konstan (2015). *The MovieLens Datasets: History and

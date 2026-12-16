@@ -1,0 +1,4 @@
+japan_peaks.geojson
+出どころ: OpenStreetMap（natural=peak のノード、日本の範囲）。Overpass API で 2026-12-16 に取得。
+ライセンス: ODbL 1.0（Open Database License）。© OpenStreetMap contributors
+加工: tools/make_data/japan_peaks.py で GeoJSON FeatureCollection（Point、coordinates=[経度, 緯度]、properties は name・ele を元の文字のまま。無いキーは入れない）に変換。17,615点、2.8MB。

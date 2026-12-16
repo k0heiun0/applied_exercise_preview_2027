@@ -1,0 +1,12 @@
+gene expression cancer RNA-Seq（5種類のがんの遺伝子発現）
+出典: Fiorini, S. (2016). gene expression cancer RNA-Seq [Dataset]. UCI Machine Learning Repository. https://doi.org/10.24432/C5R88H
+URL: https://archive.ics.uci.edu/dataset/401/gene+expression+cancer+rna+seq
+元のデータ: The Cancer Genome Atlas（TCGA）Pan-Cancer 解析プロジェクトの RNA-Seq（HiSeq）PANCAN データ（https://www.synapse.org/#!Synapse:syn4301332）から、5種類のがんの患者の検体を無作為に抜き出したもの（UCI の説明による）
+ライセンス: CC BY 4.0（https://creativecommons.org/licenses/by/4.0/）
+クレジット表記の例: 「gene expression cancer RNA-Seq」（Fiorini 2016, UCI Machine Learning Repository, CC BY 4.0）を加工
+
+加工内容（tools/make_data/cancer_rnaseq.py で再現できる）:
+- data.csv（801検体×20,531遺伝子）と labels.csv（がんの種類）を、検体の名前（sample_0〜sample_800）で突き合わせ、1つの表にした。検体の名前の列は外した
+- 先頭の列 type に、がんの種類の略号を置いた：BRCA（乳がん）300、KIRC（腎明細胞がん）146、LUAD（肺腺がん）141、PRAD（前立腺がん）136、COAD（結腸腺がん）78
+- 遺伝子の列 gene_0〜gene_20530 は元の順のまま。この公開版では、遺伝子の名前は番号に置き換えられている
+- 発現の値を小数1桁に丸め、gzip で縮めた（遺伝子も検体も外していない）

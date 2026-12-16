@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>第15回 総合演習②：データに合わせて手法を選ぶ</title>
+<title>第15回 選ぶ：データに合わせて解析を組む</title>
 <style>
 
 span.smallcaps{font-variant: small-caps;}
@@ -2365,7 +2365,7 @@ window.Quarto = {
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
-<h1 class="title">第15回 総合演習②：データに合わせて手法を選ぶ</h1>
+<h1 class="title">第15回 選ぶ：データに合わせて解析を組む</h1>
 </div>
 
 
@@ -2385,7 +2385,7 @@ window.Quarto = {
 <hr>
 <section id="前回からの接続" class="level2">
 <h2 class="anchored" data-anchor-id="前回からの接続">前回からの接続</h2>
-<p>前回は、世界の空港と航空路線をネットワークにして、ハブと橋の空港、地域のまとまりを見つけました。</p>
+<p>前回は、森の区画の地形の数から、森の種類を見分けました。訓練の行を取り直して木を何本も作り、多数決でまとめました（バギング）。</p>
 <p>前回の最後の問いは、自分で選んだデータで、何を明らかにしたいか、でした。今日は総合演習です。2つのデータから1つを選び、問いを立て、前処理（preprocessing）と手法を組み合わせて、解析を最後まで通します。</p>
 <hr>
 </section>
@@ -2618,7 +2618,7 @@ window.Quarto = {
 <span id="cb2-47"><a href="#cb2-47" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="st">&#39;セットアップ完了&#39;</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <div class="ansi-escaped-output">
-<pre><span class="ansi-bold">[</span><span class="ansi-blue-fg">notice</span><span class="ansi-bold">]</span> A new release of pip is available: <span class="ansi-red-fg">26.2.1</span> -&gt; <span class="ansi-green-fg">26.3</span>
+<pre><span class="ansi-bold">[</span><span class="ansi-blue-fg">notice</span><span class="ansi-bold">]</span> A new release of pip is available: <span class="ansi-red-fg">26.2.1</span> -&gt; <span class="ansi-green-fg">26.3.1</span>
 
 <span class="ansi-bold">[</span><span class="ansi-blue-fg">notice</span><span class="ansi-bold">]</span> To update, run: <span class="ansi-green-fg">pip install --upgrade pip</span>
 
@@ -2911,7 +2911,7 @@ DATA_DIR <span class="op">=</span> (<span class="st">&#39;https://raw.githubuser
 <li>色：−0.48から5.2まで。負の値がある（とても青い星）</li>
 <li>絶対等級：0.65から17.13まで。平均は10.13、標準偏差（standard deviation）は2.86</li>
 </ul>
-<p>リストどうしを<code>+</code>でつなぐと、1つのリストになります（第4回）。<code>x_cols[data] + [y_col[data]]</code>は、手がかりの列と予測する列を並べたリストです。</p>
+<p>リストどうしを<code>+</code>でつなぐと、1つのリストになります。<code>x_cols[data] + [y_col[data]]</code>は、手がかりの列と予測する列を並べたリストです。</p>
 </section>
 </section>
 <section id="データをのぞく④図を1枚散布図" class="level3">
@@ -3133,7 +3133,7 @@ DATA_DIR <span class="op">=</span> (<span class="st">&#39;https://raw.githubuser
 <tr class="odd">
 <td>k近傍法（近い25件）</td>
 <td><code>KNeighborsRegressor(n_neighbors=25)</code></td>
-<td>第3回</td>
+<td>第9回</td>
 </tr>
 <tr class="even">
 <td>ランダムフォレスト</td>
@@ -3210,7 +3210,7 @@ DATA_DIR <span class="op">=</span> (<span class="st">&#39;https://raw.githubuser
 <li>入力：手がかり<code>X</code>、答え<code>y</code>、前処理の名前<code>pre</code>、手法の名前<code>method</code></li>
 <li>出力：MAE</li>
 </ul>
-<p><code>make_pipeline(A, B)</code>は、部品Aと部品Bを順につなぎ、1つの道具にします（第8回）。つないだ道具を、パイプラインと呼びます。</p>
+<p><code>make_pipeline(A, B)</code>は、部品Aと部品Bを順につなぎ、1つの道具にします（第4回）。つないだ道具を、パイプラインと呼びます。</p>
 <div id="b9acd511" class="cell" data-execution_count="15">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb23"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> sklearn.model_selection <span class="im">import</span> KFold, cross_val_score</span>
 <span id="cb23-2"><a href="#cb23-2" aria-hidden="true" tabindex="-1"></a>kf <span class="op">=</span> KFold(n_splits<span class="op">=</span><span class="dv">5</span>, shuffle<span class="op">=</span><span class="va">True</span>, random_state<span class="op">=</span><span class="dv">0</span>)</span>
@@ -3230,10 +3230,10 @@ DATA_DIR <span class="op">=</span> (<span class="st">&#39;https://raw.githubuser
 <section id="行ずつ読む-7" class="level4">
 <h4 class="anchored" data-anchor-id="行ずつ読む-7">1行ずつ読む</h4>
 <ul>
-<li>1・2行目：無作為に5つの組に分ける道具<code>kf</code>を作る（第4回）</li>
+<li>1・2行目：無作為に5つの組に分ける道具<code>kf</code>を作る（第6回）</li>
 <li>3・4行目：前処理の名前と、手法の名前を選ぶ</li>
 <li>5行目：辞書から2つの部品を取り出し、つないで<code>pipe</code>にしまう</li>
-<li>6・7行目：5つの組で、テストの組を替えながら当てはめて測る。<code>neg_mean_absolute_error</code>は、MAEにマイナスを付けて返す（第4回）</li>
+<li>6・7行目：5つの組で、テストの組を替えながら当てはめて測る。<code>neg_mean_absolute_error</code>は、MAEにマイナスを付けて返す（第6回）</li>
 <li>8行目：パイプラインの中身（つないだ部品の並び）を表示する</li>
 <li>9行目：5つのMAEの平均に、マイナスを付けて戻す</li>
 </ul>
@@ -3450,7 +3450,7 @@ DATA_DIR <span class="op">=</span> (<span class="st">&#39;https://raw.githubuser
 <h4 class="anchored" data-anchor-id="行ずつ読む-9">1行ずつ読む</h4>
 <ul>
 <li>1〜3行目：前処理と手法の名前の組（2つの名前のリスト）を、5つ並べたリスト<code>pairs</code></li>
-<li>4行目：結果をためる空のリスト<code>rows</code>（第4回）</li>
+<li>4行目：結果をためる空のリスト<code>rows</code></li>
 <li>5行目：<code>pairs</code>から組を1つずつ取り出し、<code>p</code>にしまう</li>
 <li>6行目：<code>p[0]</code>（前処理）と<code>p[1]</code>（手法）でMAEを測り、3つを1行にして<code>rows</code>の最後に足す</li>
 <li>7行目：<code>rows</code>を、3つの列の表にする</li>
@@ -3519,7 +3519,7 @@ DATA_DIR <span class="op">=</span> (<span class="st">&#39;https://raw.githubuser
 <section id="todo③標準化をつないだk近傍法予想-実行-比べる" class="level3">
 <h3 class="anchored" data-anchor-id="todo③標準化をつないだk近傍法予想-実行-比べる">TODO③：標準化をつないだk近傍法（予想 → 実行 → 比べる）</h3>
 <p>下のセルは、組のリスト<code>pairs3</code>を<code>for</code>で回して、MAEを表示します。いまは、前処理なし＋k近傍法の組だけです。</p>
-<p>まず、予想を書いてください。k近傍法は距離で測るので、標準化が要りました（第3回）。Gaiaで、標準化をつないだk近傍法のMAEは、前処理なしの0.99からどう変わるでしょうか。</p>
+<p>まず、予想を書いてください。距離で測る手法には、標準化が要りました（第3回のk-means）。Gaiaで、標準化をつないだk近傍法のMAEは、前処理なしの0.99からどう変わるでしょうか。</p>
 <p>（ここに予想を書く）</p>
 <p>予想を書いたら、リスト<code>pairs3</code>に、組<code>[&#39;標準化&#39;, &#39;k近傍法&#39;]</code>を足して実行してください。</p>
 <details>
@@ -3599,7 +3599,7 @@ DATA_DIR <span class="op">=</span> (<span class="st">&#39;https://raw.githubuser
 <li>入力：表<code>df</code></li>
 <li>出力：辞書<code>groupers</code>と、表<code>U</code></li>
 </ul>
-<p>k-meansと混合正規分布（Gaussian mixture）は、第9回で使いました。どちらも3つの群に分けます。</p>
+<p>k-means（第3回）と混合正規分布（Gaussian mixture）を使います。混合正規分布は、群ごとに楕円の形を許して分ける、k-meansの仲間です。どちらも3つの群に分けます。</p>
 <div id="06803df4" class="cell" data-execution_count="23">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb38"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb38-1"><a href="#cb38-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> sklearn.cluster <span class="im">import</span> KMeans</span>
 <span id="cb38-2"><a href="#cb38-2" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> sklearn.mixture <span class="im">import</span> GaussianMixture</span>
@@ -3918,7 +3918,7 @@ Name: count, dtype: int64</code></pre>
 <li>入力：<code>my_pre</code>・<code>my_method</code>（3節で選んだ組）、<code>X</code>、<code>y</code></li>
 <li>出力：散布図</li>
 </ul>
-<p><code>cross_val_predict</code>は、どの行にも、その行を見ていない式で予測を付けます（第8回）。</p>
+<p><code>cross_val_predict</code>は、どの行にも、その行を見ていない式で予測を付けます（第5回）。</p>
 <div id="88e8b995" class="cell" data-execution_count="32">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb53"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb53-1"><a href="#cb53-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> sklearn.model_selection <span class="im">import</span> cross_val_predict</span>
 <span id="cb53-2"><a href="#cb53-2" aria-hidden="true" tabindex="-1"></a>my_pipe <span class="op">=</span> make_pipeline(pres[my_pre], methods[my_method])</span>
@@ -4165,14 +4165,16 @@ Name: count, dtype: int64</code></pre>
 <h2 class="anchored" data-anchor-id="全15回の歩み">全15回の歩み</h2>
 <table class="caption-top table">
 <colgroup>
-<col style="width: 25%">
-<col style="width: 25%">
-<col style="width: 25%">
-<col style="width: 25%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
 </colgroup>
 <thead>
 <tr class="header">
 <th>回</th>
+<th>データ</th>
 <th>手法</th>
 <th>統計の重要概念</th>
 <th>Pythonの重要概念</th>
@@ -4181,97 +4183,112 @@ Name: count, dtype: int64</code></pre>
 <tbody>
 <tr class="odd">
 <td>第1回</td>
+<td>表</td>
 <td>線形回帰</td>
 <td>最小二乗法</td>
 <td>変数と表</td>
 </tr>
 <tr class="even">
 <td>第2回</td>
+<td>表</td>
 <td>決定木</td>
 <td>汎化（過学習）</td>
 <td><code>for</code></td>
 </tr>
 <tr class="odd">
 <td>第3回</td>
-<td>k近傍法</td>
+<td>表</td>
+<td>k-means・標準化</td>
 <td>前処理</td>
 <td><code>if</code></td>
 </tr>
 <tr class="even">
 <td>第4回</td>
-<td>（3つを比べる）</td>
+<td>画像</td>
+<td>主成分分析・k近傍法</td>
 <td>交差検証</td>
-<td>リストにためる</td>
+<td>reshape</td>
 </tr>
 <tr class="odd">
 <td>第5回</td>
-<td>リッジ・ラッソ</td>
-<td>ハイパーパラメータ</td>
+<td>文章</td>
+<td>ロジスティック回帰</td>
+<td>混同行列</td>
 <td>辞書</td>
 </tr>
 <tr class="even">
 <td>第6回</td>
-<td>ロジスティック回帰</td>
-<td>混同行列</td>
-<td>TrueとFalseを数える</td>
+<td>時系列</td>
+<td>決定木</td>
+<td>時系列の分け方</td>
+<td>スライス</td>
 </tr>
 <tr class="odd">
 <td>第7回</td>
+<td>音</td>
 <td>ランダムフォレスト</td>
-<td>バギング</td>
+<td>前処理でデータの種類が変わる</td>
 <td>関数</td>
 </tr>
 <tr class="even">
 <td>第8回</td>
-<td>（手持ちから選ぶ）</td>
-<td>しきい値は誤りの重さで決める</td>
-<td>（おさらい）</td>
+<td>遺伝子</td>
+<td>検定・ロジスティック回帰</td>
+<td>多重比較</td>
+<td><code>while</code></td>
 </tr>
 <tr class="odd">
 <td>第9回</td>
-<td>k-means・混合正規分布</td>
-<td>混合モデル</td>
-<td><code>while</code></td>
+<td>地図</td>
+<td>k近傍法の回帰</td>
+<td>近いものは似る</td>
+<td>JSON</td>
 </tr>
 <tr class="even">
 <td>第10回</td>
-<td>並べ替え検定・ブートストラップ</td>
-<td>p値</td>
-<td>モンテカルロ法</td>
+<td>ネットワーク</td>
+<td>中心性・コミュニティ検出</td>
+<td>ハブ</td>
+<td>隣接リスト</td>
 </tr>
 <tr class="odd">
 <td>第11回</td>
-<td>主成分分析</td>
-<td>主成分分析</td>
-<td>reshape</td>
+<td>実験</td>
+<td>並べ替え検定・ブートストラップ</td>
+<td>区間（ブートストラップ）</td>
+<td>モンテカルロ法</td>
 </tr>
 <tr class="even">
 <td>第12回</td>
-<td>時系列</td>
-<td>時系列の分け方</td>
-<td>JSON</td>
+<td>信号</td>
+<td>リッジ・ラッソ</td>
+<td>ハイパーパラメータ</td>
+<td>2次元のスライス</td>
 </tr>
 <tr class="odd">
 <td>第13回</td>
-<td>対応分析</td>
+<td>クロス表</td>
+<td>対応分析・NMF</td>
 <td>対応分析</td>
 <td>ベクトル化</td>
 </tr>
 <tr class="even">
 <td>第14回</td>
-<td>ネットワーク分析</td>
-<td>ハブ</td>
-<td>隣接リスト</td>
+<td>地形</td>
+<td>ランダムフォレスト</td>
+<td>バギング</td>
+<td>関数を組み合わせる</td>
 </tr>
 <tr class="odd">
 <td>第15回</td>
-<td>（手持ちから選ぶ）</td>
+<td>選ぶ</td>
+<td>パイプライン</td>
 <td>手法はデータで決める</td>
 <td>パイプライン</td>
 </tr>
 </tbody>
 </table>
-<p>今日のパイプラインは、これまでの部品を組み合わせたものです。前処理は第3回、手法は第1・2・3・7・9回、交差検証は第4回、辞書は第5回、関数は第7回、つなぐ道具は第8回で使いました。</p>
+<p>今日のパイプラインは、これまでの部品を組み合わせたものです。前処理は第3回、手法は第1・2・3・7・9回、交差検証は第4回、辞書は第5回、関数は第7回、つなぐ道具は第4回で使いました。</p>
 <hr>
 </section>
 <section id="目標に答えられたか" class="level2">
@@ -4300,7 +4317,7 @@ Name: count, dtype: int64</code></pre>
 </section>
 <section id="次回へ" class="level2">
 <h2 class="anchored" data-anchor-id="次回へ">次回へ</h2>
-<p>全15回の演習は、今日で終わりです。次は、期末レポートです。自分で選んだデータには、どんな癖があり、どんな組み合わせが合うでしょうか。</p>
+<p>全15回の演習は、今日で終わりです。次は、期末レポートです。期末レポートのデータは、どの種類でもかまいません。自分で選んだデータには、どんな癖があり、どんな組み合わせが合うでしょうか。</p>
 </section>
 
 </main>

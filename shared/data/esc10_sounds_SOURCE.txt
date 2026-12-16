@@ -1,0 +1,29 @@
+esc10_sounds.csv.gz の出どころ（第7回 音：環境音を聞き分ける）
+
+元データ:
+  ESC-50: Dataset for Environmental Sound Classification
+  K. J. Piczak. ESC: Dataset for Environmental Sound Classification.
+  Proceedings of the 23rd ACM International Conference on Multimedia (2015), 1015-1018.
+  doi:10.1145/2733373.2806390 / データ doi:10.7910/DVN/YDEPUT
+  https://github.com/karolpiczak/ESC-50
+
+ライセンス:
+  このファイルは ESC-50 のうち ESC-10 の部分集合（esc10 列が True の400クリップ）だけを使う。
+  ESC-10 は Creative Commons Attribution 3.0 Unported（CC BY 3.0）で公開されている。
+  （ESC-50 の残りの部分は CC BY-NC 3.0 なので、使わない。）
+  各クリップの元の録音は Freesound.org のもので、録音者ごとの帰属は
+  ESC-50 リポジトリの LICENSE と meta/esc50.csv（src_file 列）にある。
+  このファイルの「ファイル名」列が、ESC-50 の filename と同じなので、そこから引ける。
+
+作り方（tools/make_data/esc10.py）:
+  1. ESC-50 の zip（GitHub の master）を取得し、meta/esc50.csv の esc10 が True の行を選ぶ。
+  2. 各 wav（44.1kHz、モノラル、5秒）を scipy.signal.resample_poly(80, 441) で 8kHz に下げる。
+  3. クリップごとに最大の絶対値で割り、127 を掛けて丸め、int8 にする（音量をそろえる）。
+  4. 列は「種類」（日本語名）・「組」（ESC-50 の fold、1〜5。同じ元録音のクリップは同じ fold）・
+     「ファイル名」・x0〜x39999（40,000個の値）。
+  5. 400行 × 40,003列。gzip で約10.6MB。
+
+種類の日本語名:
+  dog 犬 / rooster おんどり / rain 雨 / sea_waves 波 / crackling_fire たき火 /
+  crying_baby 赤ちゃんの泣き声 / sneezing くしゃみ / clock_tick 時計の秒針 /
+  helicopter ヘリコプター / chainsaw チェーンソー
